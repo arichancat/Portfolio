@@ -1,0 +1,80 @@
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(2.5deg);
+  }
+}
+
+@keyframes sparkle-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes petal-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-4px);
+  }
+}
+
+@keyframes scroll-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6.5s ease-in-out infinite;
+}
+
+.animate-sparkle-pulse {
+  animation: sparkle-pulse 4.2s ease-in-out infinite;
+}
+
+.animate-petal-sway {
+  animation: petal-sway 7.5s ease-in-out infinite;
+}
+
+.animate-scroll-bob {
+  animation: scroll-bob 2.2s ease-in-out infinite;
+}
+
+/* Safe reveal utility: always visible by default so content is never stuck hidden */
+.reveal-on-scroll {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-sparkle-pulse,
+  .animate-petal-sway,
+  .animate-scroll-bob {
+    animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    transition: none !important;
+  }
+}

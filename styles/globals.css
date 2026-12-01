@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+:root,
+html.light,
+[data-theme="light"] {
+  /* Pink Light Theme (Exact supplied palette) */
+  --bg: #fad6e1;
+  --bg-soft: #f5c3d3;
+  --surface: rgba(252, 224, 233, 0.88);
+  --surface-elevated: rgba(250, 214, 225, 0.96);
+  --text: #512851;
+  --text-muted: #6b3b6b;
+  --primary: #b686b6;
+  --secondary: #a68ec0;
+  --accent-blush: #b686b6;
+  --border: rgba(182, 134, 182, 0.48);
+  --border-strong: rgba(166, 142, 192, 0.72);
+  --shadow-soft: 0 12px 34px -12px rgba(81, 40, 81, 0.18);
+  --nav-bg: rgba(250, 214, 225, 0.88);
+  --pill-bg: rgba(182, 134, 182, 0.24);
+  --pill-text: #512851;
+  color-scheme: light;
+}
+
+html.dark,
+[data-theme="dark"] {
+  /* Dark Plum Theme */
+  --bg: #190d19;
+  --bg-soft: #221222;
+  --surface: rgba(38, 21, 38, 0.78);
+  --surface-elevated: rgba(48, 27, 48, 0.9);
+  --text: #f7e6f0;
+  --text-muted: #d3b8cb;
+  --primary: #c996c9;
+  --secondary: #b39cd0;
+  --accent-blush: #e598b2;
+  --border: rgba(201, 150, 201, 0.24);
+  --border-strong: rgba(179, 156, 208, 0.44);
+  --shadow-soft: 0 14px 38px -12px rgba(0, 0, 0, 0.5);
+  --nav-bg: rgba(25, 13, 25, 0.8);
+  --pill-bg: rgba(201, 150, 201, 0.14);
+  --pill-text: #f3dce9;
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 5.5rem;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide default cursor on desktop devices with a fine pointer */
+@media (any-pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Subtle paper-like grain texture overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(182, 134, 182, 0.1) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-annotation {
+  font-family: var(--font-annotation), ui-monospace, SFMono-Regular, monospace;
+  font-style: normal;
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background-color: var(--primary);
+  color: #190d19;
+}
